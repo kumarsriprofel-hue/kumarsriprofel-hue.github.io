@@ -595,7 +595,6 @@
 
   function render(data) {
     var p = data.profile || {};
-    document.title = p.name || document.title;
     document.getElementById('logo-letter').textContent = p.logo_letter || (p.name || 'P').charAt(0);
     document.getElementById('logo-name').textContent = p.name || '';
     document.getElementById('foot-name').textContent = p.name || '';

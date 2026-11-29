@@ -504,3 +504,10 @@ form{position:relative}
 @media (max-width:760px){.lab{padding:10px;border-radius:22px}.lab-read{grid-template-columns:1fr 1fr}.lab-read strong{font-size:1.05rem}.lab-top{justify-content:center}.lab-hint{font-size:.74rem}}
 @media (max-width:1100px) and (min-width:901px){.links a{padding:8px 10px;font-size:.82rem}}
 @media (prefers-reduced-motion:reduce){.lab.quaking .lab-stage{animation:none}.lab-hint .hand{animation:none}}
+
+/* plain-text copy of the page for search engines; replaced by the full design as soon as the script runs.
+   Fades in only if the script cannot run, so normal visitors never see it. */
+.seo-static{padding:120px 20px 60px;opacity:0;animation:seoShow .4s ease 1.5s forwards}
+.seo-static h1{font-size:2rem;margin-bottom:12px}.seo-static h2{font-size:1.3rem;margin:26px 0 8px}.seo-static h3{font-size:1.05rem;margin:14px 0 4px}
+.seo-static p,.seo-static li{color:var(--ink-2);max-width:75ch}.seo-static ul{padding-left:20px}
+@keyframes seoShow{to{opacity:1}}

@@ -56,7 +56,7 @@
         "label": "CGPA out of 4.00"
       },
       {
-        "value": "7",
+        "value": "8",
         "label": "Major projects"
       },
       {
@@ -348,6 +348,52 @@
       },
       {
         "featured": false,
+        "kind": "Research tool · Offline field app",
+        "title": "Bichhat Field Survey App",
+        "summary": "An offline app I built for the embankment-failure field survey in Assasuni and Shyamnagar, Satkhira, around the Bichhat breach of 31 March 2025 (Kholpetua River, polder 7/2). It collects the ground data for my Sundarbans embankment research.",
+        "bullets": [
+          "11 field forms in English and Bangla, with units, valid ranges and built-in calculations: levelling, datum, crest geometry, freeboard and area.",
+          "Interactive map of embankment segments coloured by breach risk, recorded breaches and river reaches, with the SW26 tide-gauge reference data.",
+          "Works with no network once installed on an Android phone; records, photos and backups are stored on the device.",
+          "Exports publication-ready data: Excel, CSV, GeoJSON and KML, with photos, checksums and a methods note."
+        ],
+        "stats": [
+          {
+            "value": "11",
+            "label": "Field forms"
+          },
+          {
+            "value": "EN + BN",
+            "label": "Bilingual"
+          },
+          {
+            "value": "100%",
+            "label": "Works offline"
+          },
+          {
+            "value": "4",
+            "label": "Data export formats"
+          }
+        ],
+        "tags": [
+          "React",
+          "TypeScript",
+          "Offline PWA",
+          "Leaflet maps",
+          "Field survey"
+        ],
+        "image": "assets/bichhat-app-map.jpg",
+        "image_alt": "Map screen of the Bichhat Field Survey app showing embankment segments coloured by breach risk along the rivers of Satkhira",
+        "image_focus": "50% 100%",
+        "video": "",
+        "video_poster": "",
+        "slides": [],
+        "slides_pdf": "",
+        "link": "https://kumarsriprofel-hue.github.io/bichhat-field-app/",
+        "link_label": "Open the research app"
+      },
+      {
+        "featured": false,
         "kind": "Transportation · Capstone",
         "title": "Sathmatha Intersection, Bogura",
         "summary": "Traffic volume, Level of Service and signal optimisation study.",
@@ -561,7 +607,9 @@
           "assets/slides/cuet-924/slide-16.jpg"
         ],
         "slides_pdf": "assets/docs/CUET-Paper924-Sundarbans-Embankment-Slides.pdf",
-        "slides_label": "Conference presentation: my part (machine learning and HEC-RAS 2D)"
+        "slides_label": "Conference presentation: my part (machine learning and HEC-RAS 2D)",
+        "tool_link": "https://kumarsriprofel-hue.github.io/bichhat-field-app/",
+        "tool_label": "Open the field survey app"
       },
       {
         "type": "Conference paper · B.Sc. thesis",
@@ -605,7 +653,9 @@
         "link": "",
         "slides": [],
         "slides_pdf": "",
-        "slides_label": ""
+        "slides_label": "",
+        "tool_link": "",
+        "tool_label": ""
       }
     ]
   },

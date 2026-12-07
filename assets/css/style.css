@@ -511,3 +511,4 @@ form{position:relative}
 .seo-static h1{font-size:2rem;margin-bottom:12px}.seo-static h2{font-size:1.3rem;margin:26px 0 8px}.seo-static h3{font-size:1.05rem;margin:14px 0 4px}
 .seo-static p,.seo-static li{color:var(--ink-2);max-width:75ch}.seo-static ul{padding-left:20px}
 @keyframes seoShow{to{opacity:1}}
+.pub-link{display:flex;flex-wrap:wrap;gap:6px 22px}

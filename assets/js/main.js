@@ -297,7 +297,10 @@
         var stats = list(it.stats).length ? '<div class="pub-stats">' + list(it.stats).map(function (s) { return '<div><strong>' + esc(s.value) + '</strong><span>' + esc(s.label) + '</span></div>'; }).join('') + '</div>' : '';
         var mlabel = /progress/i.test(it.status || '') ? 'Objectives & planned method' : 'Read more about the method';
         var method = list(it.method).length ? '<details><summary>' + mlabel + '</summary>' + ul(it.method) + '</details>' : '';
-        var link = safeUrl(it.link) ? '<div class="pub-link"><a class="p-link" href="' + esc(safeUrl(it.link)) + '" target="_blank" rel="noopener noreferrer">Read the paper <i>' + ARROW + '</i></a></div>' : '';
+        var links = '';
+        if (safeUrl(it.link)) links += '<a class="p-link" href="' + esc(safeUrl(it.link)) + '" target="_blank" rel="noopener noreferrer">Read the paper <i>' + ARROW + '</i></a>';
+        if (safeUrl(it.tool_link)) links += '<a class="p-link" href="' + esc(safeUrl(it.tool_link)) + '" target="_blank" rel="noopener noreferrer">' + esc(it.tool_label || 'Open the research app') + ' <i>' + ARROW + '</i></a>';
+        var link = links ? '<div class="pub-link">' + links + '</div>' : '';
         return '<article class="pub reveal"><div class="pub-ico">' + ICONS.doc + '</div><div>' +
           '<div class="pub-meta"><span class="pill">' + esc(it.type) + '</span>' +
             (it.status ? '<span class="status' + (/progress|review/i.test(it.status) ? ' live' : '') + '">' + esc(it.status) + '</span>' : '') +

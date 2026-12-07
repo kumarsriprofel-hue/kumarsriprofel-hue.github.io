@@ -56,7 +56,7 @@
         "label": "CGPA out of 4.00"
       },
       {
-        "value": "8",
+        "value": "9",
         "label": "Major projects"
       },
       {
@@ -390,6 +390,53 @@
         "slides": [],
         "slides_pdf": "",
         "link": "https://kumarsriprofel-hue.github.io/bichhat-field-app/",
+        "link_label": "Open the research app"
+      },
+      {
+        "featured": false,
+        "kind": "Research tool · Offline field app",
+        "title": "Bandh Survey App: Embankment Vulnerability",
+        "summary": "A bilingual (Bangla and English) field app I built for my study Linking Community Perception and Field Evidence of Embankment Vulnerability: Shrimp Inlets, Crab Burrows and Mangrove Buffers along the Sundarbans Fringe, Bangladesh. It puts what villagers say about embankment risk side by side with what is actually found on the embankment.",
+        "bullets": [
+          "Three survey forms: household perception survey, embankment transect walk (profile every 100 m, gher pipes, crab burrows, defects, mangrove belt) and key-informant breach history.",
+          "Forms are generated from XLSForm files with skip logic, validation and Likert scales, so the questionnaire can change without touching the code.",
+          "GPS with accuracy check, or tap-to-place on an OpenStreetMap map; viewed map areas stay available offline.",
+          "Works with no network once opened; every answer is saved on the phone as it is typed. Privacy by design: no respondent names or phone numbers, and pipe locations only, never owners."
+        ],
+        "stats": [
+          {
+            "value": "3",
+            "label": "Survey forms"
+          },
+          {
+            "value": "125",
+            "label": "Questions"
+          },
+          {
+            "value": "BN + EN",
+            "label": "Bilingual"
+          },
+          {
+            "value": "100%",
+            "label": "Works offline"
+          }
+        ],
+        "tags": [
+          "React",
+          "TypeScript",
+          "Offline PWA",
+          "XLSForm",
+          "Leaflet maps",
+          "Field survey"
+        ],
+        "image": "assets/bandh-survey-app.jpg",
+        "image_alt": "Illustration of an embankment with a shrimp-gher pipe, crab burrows and mangroves beside a phone showing the Bandh Survey app's About screen",
+        "image_focus": "50% 15%",
+        "video": "",
+        "video_poster": "",
+        "slides": [],
+        "slides_pdf": "",
+        "link": "https://kumarsriprofel-hue.github.io/bandh-survey/",
         "link_label": "Open the research app"
       },
       {

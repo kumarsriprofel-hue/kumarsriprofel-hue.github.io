@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:image" content="brand/km-logo.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -39,6 +40,16 @@
 
 <div id="exam" hidden></div>
 
+<script>
+(function(){
+  try{ if(sessionStorage.getItem('km_splash')) return; sessionStorage.setItem('km_splash','1'); }catch(e){}
+  var d = document.createElement('div'); d.id = 'splash'; d.setAttribute('role','presentation');
+  d.innerHTML = '<span class="skip">Tap to skip</span>'; document.body.appendChild(d);
+  var done = function(){ d.classList.add('out'); setTimeout(function(){ d.remove(); }, 600); };
+  d.addEventListener('click', done);
+  fetch('brand/km-logo-animated.svg').then(function(r){ return r.text(); }).then(function(t){ d.insertAdjacentHTML('afterbegin', t); setTimeout(done, 3200); }).catch(done);
+})();
+</script>
 <script src="assets/tips.js"></script>
 <script src="tests/index.js"></script>
 <script src="assets/scoring.js"></script>

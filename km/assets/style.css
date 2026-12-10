@@ -213,3 +213,10 @@ body.in-exam .bar,body.in-exam main,body.in-exam .foot{display:none}
 .foot{max-width:1080px;margin:0 auto;padding:10px 16px 40px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
 .foot b{color:var(--navy)}
 @media print{.bar,.foot,.topnav{display:none}}
+
+/* Splash: animated KM logo, once per visit */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(135deg,#25238A 0%,#4F46E5 55%,#7C5CFF 100%);cursor:pointer;transition:opacity .5s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:min(92vw,640px);height:auto}
+#splash svg>rect:first-of-type{fill:none}
+#splash .skip{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#E4E2FF;font:600 13px var(--font-body);opacity:.8}

@@ -241,6 +241,26 @@ window.KMExam = (function(){
   }
   const wait = ms => new Promise(r => setTimeout(r, FAST ? Math.min(ms, 800) : ms));
 
+  /* recorded audio player */
+  let player = null;
+  function playFile(url){
+    return new Promise((res, rej) => {
+      if(!player){ player = new Audio(); player.preload = 'auto'; }
+      player.onended = () => res(); player.onerror = () => rej(new Error('audio'));
+      player.src = url; player.volume = S ? (S.vol ?? 1) : 1;
+      if(FAST) player.playbackRate = 16;
+      const pr = player.play(); if(pr) pr.catch(rej);
+    });
+  }
+  async function playOr(url, fallback){
+    if(S && S.aborted) return;
+    if(!S.noRec){ try{ await playFile(url); return; }catch(e){ S.noRec = (e.name === 'NotAllowedError') ? false : true; if(e.name === 'NotAllowedError'){ await tapToPlay(); try{ await playFile(url); return; }catch(e2){} } } }
+    await fallback();
+  }
+  function tapToPlay(){
+    return new Promise(res => { modal('<h2>Start the audio</h2><p>Your browser needs one tap before the recording can play.</p>', [['Play recording','hot']]).then(res); });
+  }
+
   /* ================= LISTENING ================= */
   async function runListening(){
     S.sec = 'L'; S.ans.L = S.ans.L || {}; save();
@@ -260,7 +280,7 @@ window.KMExam = (function(){
     };
     goPart = p => { if(p !== shown) show(p); };
     $$('[data-pt]').forEach(b => b.onclick = () => show(+b.dataset.pt));
-    $('#vol').oninput = e => { S.vol = +e.target.value; save(); };
+    $('#vol').oninput = e => { S.vol = +e.target.value; if(player) player.volume = S.vol; save(); };
     bindFooter(); show(S.lPart || 0);
     $('#exTimer').textContent = 'Audio';
     $('#exSubmit').onclick = async () => {
@@ -269,31 +289,34 @@ window.KMExam = (function(){
       if(r.i === 1) finishListening();
     };
     const status = (t, on=true) => { $('#aStatus').textContent = t; $('#aDot').classList.toggle('off', !on); };
-    // play the recording once, part by part
+    // play the recording once, part by part (recorded natural voices; browser voice as fallback)
     if(!S.lAudioDone){
-      await say(T.listening.intro || 'You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work. All the recordings will be played once only. The test is in four parts.', {g:'m'}, 0);
+      const dir = `audio/t${KMTests.pad(S.testId)}/`;
+      await playOr('audio/common/intro.mp3', () => say('You will hear a number of different recordings and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions and you will have a chance to check your work. All the recordings will be played once only. The test is in four parts.', {g:'m'}, 0));
       for(let i = (S.lPart||0); i < parts.length; i++){
         if(S.aborted) return;
         S.lPart = i; save(); show(i);
         const p = parts[i], nums = qNumbers(p.groups);
-        status(`Part ${i+1}: read the questions`, false);
-        await say(`Part ${i+1}. ${p.context} Before you listen, you have ${p.prep||30} seconds to look at questions ${nums[0]} to ${nums[nums.length-1]}.`, {g:'m'}, 0);
+        status(`Part ${i+1}: instructions`);
+        await playOr(`${dir}p${i+1}-intro.mp3`, () => say(`Part ${i+1}. ${p.context} Before you listen, you have ${p.prep||30} seconds to look at questions ${nums[0]} to ${nums[nums.length-1]}.`, {g:'m'}, 0));
         await countdownStatus((p.prep||30)*1000, `Part ${i+1}: reading time`);
         status(`Part ${i+1}: recording playing`);
-        const spk = p.speakers || {};
-        const keys = Object.keys(spk);
-        for(const line of p.script){
-          if(S.aborted) return;
-          if(line.pause){ status(`Part ${i+1}: ${line.pause}`, false); await say(line.pause, {g:'m'}, 0); await countdownStatus((line.secs||30)*1000, `Part ${i+1}: reading time`); status(`Part ${i+1}: recording playing`); continue; }
-          const s = spk[line.s] || {g:'f'};
-          await say(line.t, s, keys.indexOf(line.s) + (s.g==='m'?1:0));
-        }
+        const spk = p.speakers || {}, keys = Object.keys(spk);
+        await playOr(`${dir}p${i+1}.mp3`, async () => {
+          for(const line of p.script){
+            if(S.aborted) return;
+            if(line.pause) continue;
+            const s = spk[line.s] || {g:'f'};
+            await say(line.t, s, keys.indexOf(line.s) + (s.g==='m'?1:0));
+          }
+        });
+        if(S.aborted) return;
         status(`Part ${i+1}: check your answers`, false);
-        await say(`That is the end of Part ${i+1}. You now have 30 seconds to check your answers.`, {g:'m'}, 0);
+        await playOr(`audio/common/end${i+1}.mp3`, () => say(`That is the end of Part ${i+1}. You now have 30 seconds to check your answers.`, {g:'m'}, 0));
         await countdownStatus(30000, `Part ${i+1}: checking time`);
       }
       const review = S.mode === 'paper' ? 10 : 2;
-      await say(`That is the end of the listening test. You now have ${review} minutes to ${S.mode==='paper'?'transfer your answers to the answer sheet':'check your answers'}.`, {g:'m'}, 0);
+      await playOr(`audio/common/end-${S.mode==='paper'?'paper':'cd'}.mp3`, () => say(`That is the end of the listening test. You now have ${review} minutes to ${S.mode==='paper'?'transfer your answers to the answer sheet':'check your answers'}.`, {g:'m'}, 0));
       S.lAudioDone = true; S.lDeadline = Date.now() + review*MIN; S.startedSec = Date.now(); save();
     }
     status(S.mode==='paper' ? 'Transfer time: write answers carefully (spelling counts)' : 'Final check time', false);
@@ -311,7 +334,7 @@ window.KMExam = (function(){
     });
   }
   function finishListening(){
-    clearInterval(tick); if(synth) synth.cancel();
+    clearInterval(tick); if(synth) synth.cancel(); if(player) player.pause();
     const groups = T.listening.parts.flatMap(p => p.groups);
     const { raw, rows } = scoreGroups(groups, S.ans.L);
     storeResult('L', { raw, band: KMScore.listening(raw), rows, ans: S.ans.L });
@@ -508,7 +531,7 @@ window.KMExam = (function(){
     if(sec === 'S'){ S.spkStop = false; }
     runSection(sec); return true;
   }
-  function abandon(){ if(S) S.aborted = true; if(synth) synth.cancel(); clearInterval(tick); clear(); exitUI(); }
+  function abandon(){ if(S) S.aborted = true; if(synth) synth.cancel(); if(player) player.pause(); clearInterval(tick); clear(); exitUI(); }
   function enterUI(){
     document.body.classList.add('in-exam'); root.hidden = false;
     window.onbeforeunload = e => { e.preventDefault(); e.returnValue = ''; };

@@ -94,7 +94,7 @@
     <section class="stack"><p class="eyebrow">IELTS Academic</p><h1>Mock tests</h1>
       <p class="muted">Take a full test (Listening, Reading and Writing back to back, then Speaking), or practise one section with real timing. Each test is ${'original Cambridge-format material'}.</p></section>
     ${resumeCard()}
-    <section class="card callout small"><b>Before you start:</b> use headphones and a quiet room. Listening audio is played once by your device's voice engine, so use Chrome, Edge or Safari. Speaking uses your microphone if you allow it; nothing is uploaded.</section>
+    <section class="card callout small"><b>Before you start:</b> use headphones and a quiet room. The Listening recording is played once only, just like the real exam. Speaking uses your microphone if you allow it; nothing is uploaded.</section>
     <section class="grid">${KMTests.list().map(t => {
       const res = r[t.id]; const ov = overallFor(res);
       const line = res ? ['L','R','W','S'].map(k => `${k} ${res[k] && res[k].band!=null ? res[k].band : '–'}`).join(' · ') : '';
@@ -128,8 +128,10 @@
     $('#cCancel', m).onclick = () => m.remove();
     const st = $('#sndTest', m);
     if(st) st.onclick = async () => {
-      if(!window.speechSynthesis){ $('#sndMsg', m).textContent = 'This browser cannot play the audio. Please use Chrome, Edge or Safari.'; return; }
-      $('#sndMsg', m).textContent = 'Playing…'; await KMExam.say('This is a sound check. You should hear this voice clearly through your headphones.', {g:'f'}); $('#sndMsg', m).textContent = 'Could you hear it? Adjust your volume if needed.';
+      $('#sndMsg', m).textContent = 'Playing…';
+      try{ const a = new Audio('audio/common/soundcheck.mp3'); await a.play(); await new Promise(r => a.onended = r); }
+      catch(e){ await KMExam.say('This is a sound check. You should hear this voice clearly through your headphones.', {g:'f'}); }
+      $('#sndMsg', m).textContent = 'Could you hear it? Adjust your volume if needed.';
     };
     $('#cGo', m).onclick = () => {
       const name = $('#cName', m).value.trim() || 'Candidate';

@@ -25,7 +25,7 @@
   let videoURL = null, running = false, stopReq = false;
   let st = null; // analysis state
 
-  const setStatus = (msg, cls = '') => { statusEl.textContent = msg; statusEl.className = 'status ' + cls; };
+  const setStatus = (msg, cls = '') => { $('statusTxt').textContent = msg; statusEl.className = 'status ' + cls; };
 
   // ---------------- UI setup ----------------
   $('classList').innerHTML = NAMES.map(n =>
@@ -47,11 +47,44 @@
   });
 
   // ---------------- Model ----------------
+  // Decompressed sizes of the two big downloads (servers may gzip, so Content-Length is not reliable).
+  const MODEL = { url: 'model/yolov8n.onnx', bytes: 6477649 };
+  const WASM = { url: 'vendor/ort-wasm-simd-threaded.wasm', bytes: 11246032 };
+
+  async function fetchProgress(file, onBytes) {
+    const res = await fetch(file.url);
+    if (!res.ok) throw new Error(`${file.url}: HTTP ${res.status}`);
+    if (!res.body) { const b = await res.arrayBuffer(); onBytes(b.byteLength); return b; }
+    const reader = res.body.getReader(), parts = []; let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length; onBytes(value.length);
+    }
+    const out = new Uint8Array(got); let o = 0;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    return out.buffer;
+  }
+
   async function loadModel() {
     try {
+      const total = MODEL.bytes + WASM.bytes, mb = b => (b / 1048576).toFixed(1);
+      let loaded = 0;
+      const tick = n => {
+        loaded += n;
+        const pct = Math.min(100, Math.round(loaded / total * 100));
+        $('loadBar').style.width = pct + '%'; $('load').setAttribute('aria-valuenow', pct);
+        setStatus(`Downloading the YOLOv8n model… ${mb(Math.min(loaded, total))} of ${mb(total)} MB (${pct}%)`);
+      };
+      tick(0);
+      const [wasmBuf, modelBuf] = await Promise.all([fetchProgress(WASM, tick), fetchProgress(MODEL, tick)]);
+      $('loadBar').style.width = '100%';
+      setStatus('Starting the model…');
       ort.env.wasm.wasmPaths = new URL('vendor/', location.href).href;
+      ort.env.wasm.wasmBinary = wasmBuf;
       ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
-      session = await ort.InferenceSession.create('model/yolov8n.onnx', { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+      session = await ort.InferenceSession.create(new Uint8Array(modelBuf), { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+      $('load').hidden = true;
       inputName = session.inputNames[0]; outputName = session.outputNames[0];
       // warm-up
       await session.run({ [inputName]: new ort.Tensor('float32', new Float32Array(3 * IMG * IMG), [1, 3, IMG, IMG]) });
@@ -59,7 +92,8 @@
       updateButtons();
     } catch (err) {
       console.error(err);
-      setStatus('Could not load the model: ' + err.message, 'err');
+      $('load').hidden = true;
+      setStatus('Could not load the model: ' + err.message + '. Check your connection and reload the page.', 'err');
     }
   }
 

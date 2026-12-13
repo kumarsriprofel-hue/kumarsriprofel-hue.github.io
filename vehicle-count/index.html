@@ -44,7 +44,9 @@
     </div>
 
     <aside class="panel">
-      <div class="status" id="status">Loading the YOLOv8n model&hellip;</div>
+      <div class="status" id="status"><span id="statusTxt">Loading the YOLOv8n model&hellip;</span>
+        <div class="load" id="load" role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loadBar"></i></div>
+      </div>
 
       <div class="controls">
         <label>Counting line <output id="lineOut">60%</output>

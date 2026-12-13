@@ -38,6 +38,8 @@ main{max-width:1280px;margin:0 auto;padding:24px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:16px}
 .status{font-size:14px;color:var(--ink2);background:var(--bg2);border-radius:10px;padding:10px 12px;line-height:1.4}
 .status.ok{color:var(--green)}
+.load{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+.load i{display:block;height:100%;width:0;background:var(--amber);border-radius:99px;transition:width .25s}
 .status.err{color:var(--red)}
 .controls{display:flex;flex-direction:column;gap:10px}
 .controls label{display:flex;flex-direction:column;gap:6px;font-size:14px}

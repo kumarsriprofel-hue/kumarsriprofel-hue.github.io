@@ -441,6 +441,53 @@
       },
       {
         "featured": false,
+        "kind": "Computer vision · Traffic engineering web app",
+        "title": "Vehicle Counter: YOLOv8n Traffic Detection",
+        "summary": "A traffic-count tool built from my Colab notebook. Load a road video and it finds every car, motorcycle, bus and truck with YOLOv8n, gives each one an ID, and counts it once when it crosses a counting line. It runs fully in the browser, so the video never leaves the phone or laptop.",
+        "bullets": [
+          "YOLOv8n (COCO weights) exported to ONNX and run with ONNX Runtime Web, filtered to the four vehicle classes.",
+          "ByteTrack-style tracker keeps each vehicle's ID through brief misses, so a vehicle is counted once, in either direction.",
+          "Heat map of where vehicles touch the road, per vehicle type, plus a CSV of every crossing with time, type and direction.",
+          "Count check: enter a manual count and the app shows error and accuracy for each type. In the notebook test video the model counted 44 vehicles (21 cars, 12 motorcycles, 2 buses, 9 trucks)."
+        ],
+        "stats": [
+          {
+            "value": "4",
+            "label": "Vehicle types"
+          },
+          {
+            "value": "44",
+            "label": "Counted in test video"
+          },
+          {
+            "value": "6 MB",
+            "label": "Model size"
+          },
+          {
+            "value": "0",
+            "label": "Uploads: runs on device"
+          }
+        ],
+        "tags": [
+          "YOLOv8n",
+          "Python",
+          "OpenCV",
+          "ONNX Runtime Web",
+          "Object tracking",
+          "Traffic count"
+        ],
+        "image": "assets/vehicle-count-app.jpg",
+        "image_alt": "Traffic on a city road with a coloured heat map showing where vehicles drive most",
+        "image_focus": "50% 50%",
+        "video": "",
+        "video_poster": "",
+        "slides": [],
+        "slides_pdf": "",
+        "link": "https://kumarsriprofel-hue.github.io/vehicle-count/",
+        "link_label": "Open the vehicle counter"
+      },
+      {
+        "featured": false,
         "kind": "Transportation · Capstone",
         "title": "Sathmatha Intersection, Bogura",
         "summary": "Traffic volume, Level of Service and signal optimisation study.",

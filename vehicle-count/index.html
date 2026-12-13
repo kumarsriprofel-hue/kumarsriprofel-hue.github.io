@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security: only this site's own files run. 'wasm-unsafe-eval' lets the YOLOv8n model run as WebAssembly. The video never leaves the browser (connect-src 'self'). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Vehicle Counter · YOLOv8n in the browser · Profal Kumar</title>
+<meta name="description" content="Count cars, motorcycles, buses and trucks in a traffic video with YOLOv8n object detection, tracking and a counting line. Runs entirely in your browser: the video is never uploaded.">
+<link rel="canonical" href="https://kumarsriprofel-hue.github.io/vehicle-count/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#projects">&larr; Portfolio</a>
+  <div class="brand"><span class="dot"></span>Vehicle Counter <small>YOLOv8n</small></div>
+  <span class="privacy" title="Detection runs on this device with WebAssembly">Video stays on your device</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Count traffic from a video, <em>right in the browser</em></h1>
+    <p>Load a traffic video. The YOLOv8n model finds every car, motorcycle, bus and truck, a tracker gives each one an ID,
+      and a vehicle is counted once when its centre crosses the red line. You also get a heat map of where vehicles drive
+      and a CSV of every crossing. Nothing is uploaded: the model runs on this device.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="stage-wrap">
+      <div id="drop" class="drop">
+        <input id="file" type="file" accept="video/*" hidden>
+        <div class="drop-inner">
+          <svg viewBox="0 0 64 40" aria-hidden="true"><rect x="6" y="14" width="44" height="16" rx="5"/><path d="M14 14l6-8h18l8 8"/><circle cx="17" cy="31" r="5"/><circle cx="41" cy="31" r="5"/><path d="M52 20h8M52 26h6"/></svg>
+          <b>Drop a traffic video here</b>
+          <span>or <button type="button" id="pick" class="link">choose a file</button> (MP4, WebM, MOV)</span>
+          <small>Tip: a fixed camera looking along or across the road works best.</small>
+        </div>
+      </div>
+      <canvas id="stage" hidden aria-label="Video frame with detected vehicles"></canvas>
+      <video id="video" muted playsinline preload="auto" hidden></video>
+      <div id="progress" class="progress" hidden><i></i></div>
+    </div>
+
+    <aside class="panel">
+      <div class="status" id="status">Loading the YOLOv8n model&hellip;</div>
+
+      <div class="controls">
+        <label>Counting line <output id="lineOut">60%</output>
+          <input id="line" type="range" min="5" max="95" value="60">
+        </label>
+        <small class="hint">Or click on the video to place it.</small>
+        <label>Confidence <output id="confOut">0.30</output>
+          <input id="conf" type="range" min="10" max="80" value="30">
+        </label>
+        <label>Frames analysed per second
+          <select id="rate">
+            <option value="5">5 fps (fast)</option>
+            <option value="10" selected>10 fps (balanced)</option>
+            <option value="15">15 fps (accurate)</option>
+          </select>
+        </label>
+        <div class="btns">
+          <button id="run" class="primary" disabled>Start counting</button>
+          <button id="stop" disabled>Pause</button>
+          <button id="reset" disabled>Reset</button>
+        </div>
+      </div>
+
+      <div class="counts">
+        <div class="total"><span id="total">0</span><small>vehicles counted</small></div>
+        <ul id="classList"></ul>
+        <div class="dirs"><span>&darr; Down <b id="down">0</b></span><span>&uarr; Up <b id="up">0</b></span><span>In frame <b id="inFrame">0</b></span></div>
+        <div class="perf" id="perf"></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>Heat map</h2>
+        <select id="heatClass" aria-label="Heat map vehicle type"></select>
+      </div>
+      <canvas id="heat"></canvas>
+      <p class="note">Where vehicles touch the road (bottom centre of each box), summed over every analysed frame. Red is busiest.</p>
+      <button id="dlHeat">Download heat map PNG</button>
+    </div>
+
+    <div class="card">
+      <h2>Count check</h2>
+      <p class="note">Watch the video and type how many of each you counted by hand. The app shows the model's error and accuracy for each type.</p>
+      <table class="check">
+        <thead><tr><th>Type</th><th>Actual</th><th>Model</th><th>Error</th><th>Accuracy</th></tr></thead>
+        <tbody id="checkBody"></tbody>
+        <tfoot id="checkFoot"></tfoot>
+      </table>
+      <div class="btns">
+        <button id="dlCsv">Download crossings CSV</button>
+        <button id="dlFrame">Download current frame PNG</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Detect.</b> Each analysed frame is letterboxed to 640 &times; 640 and passed to YOLOv8n (COCO weights, 3.2 M parameters), keeping only car, motorcycle, bus and truck.</li>
+      <li><b>Track.</b> Boxes are linked frame to frame by overlap (IoU) with a constant-velocity guess, in the style of ByteTrack: confident boxes first, weak boxes second, so a vehicle keeps its ID through brief misses.</li>
+      <li><b>Count.</b> A tracked vehicle is counted once, the first time its centre passes the line, in either direction. Green boxes are already counted, orange ones not yet.</li>
+      <li><b>Map.</b> The bottom-centre of every box is added to an 80-cell-wide grid, blurred, and drawn as a JET heat map over the first frame.</li>
+    </ol>
+    <p class="note">Based on my Colab notebook <i>Vehicle Detection &ndash; YOLOv8n</i> (Ultralytics YOLOv8n + ByteTrack + OpenCV). The browser version uses the same model exported to ONNX and runs with ONNX Runtime Web.</p>
+  </section>
+</main>
+
+<footer class="foot">&copy; <span id="yr"></span> Profal Kumar &middot; <a href="../">kumarsriprofel-hue.github.io</a></footer>
+
+<script src="vendor/ort.wasm.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

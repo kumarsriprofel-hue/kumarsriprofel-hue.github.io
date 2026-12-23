@@ -488,6 +488,35 @@
       },
       {
         "featured": false,
+        "kind": "Road monitoring · Web app, Android in progress",
+        "title": "RoadSight: Live Road Map in 3D",
+        "summary": "A road-awareness app I am building. The web version shows your GPS position and speed on a street map, and a tilted 3D view with buildings that follows your direction of travel. It always shows how old a GPS reading is, so an outdated position is never called live.",
+        "bullets": [
+          "Live map with position, speed, heading and accuracy, using open OpenStreetMap data.",
+          "3D road view with building heights that turns with your direction of travel.",
+          "Location sharing, hazard reports with warnings ahead, and hazards along a route are built and tested on a local server. They are not connected on the public page yet."
+        ],
+        "stats": [],
+        "tags": [
+          "Flutter",
+          "FastAPI",
+          "PostGIS",
+          "WebSocket",
+          "MapLibre",
+          "OpenStreetMap"
+        ],
+        "image": "assets/roadsight-app.jpg",
+        "image_alt": "RoadSight's 3D road view showing the streets and buildings around RUET in Rajshahi, with a blue dot at a sample position",
+        "image_focus": "50% 40%",
+        "video": "",
+        "video_poster": "",
+        "slides": [],
+        "slides_pdf": "",
+        "link": "https://kumarsriprofel-hue.github.io/roadsight/",
+        "link_label": "Open RoadSight"
+      },
+      {
+        "featured": false,
         "kind": "Transportation · Capstone",
         "title": "Sathmatha Intersection, Bogura",
         "summary": "Traffic volume, Level of Service and signal optimisation study.",

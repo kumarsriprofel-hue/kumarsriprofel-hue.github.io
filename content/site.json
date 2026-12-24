@@ -524,14 +524,35 @@
           "Collected traffic volume data and analysed LOS in PTV Vissim.",
           "Proposed a 3-phase fixed-time signal plan (80 s cycle) to improve flow and reduce congestion.",
           "Built a 3D model of the proposed 7-arm ring foot overbridge, with signals and road markings.",
+          "Designed the overbridge structure in ETABS with BNBC 2020 loads: steel side trusses on concrete beams, highest steel ratio 0.94 against a limit of 1.00, detailed in a 12-sheet AutoCAD drawing set.",
           "Made a before-and-after 3D video of the intersection: today's intersection with no signal control versus the proposed overbridge and signal design."
         ],
-        "stats": [],
+        "stats": [
+          {
+            "value": "7",
+            "label": "Bridge arms on one ring"
+          },
+          {
+            "value": "0.94",
+            "label": "Highest steel ratio (limit 1.00)"
+          },
+          {
+            "value": "5.7 m",
+            "label": "Vehicle clearance"
+          },
+          {
+            "value": "3",
+            "label": "Piers in the roads"
+          }
+        ],
         "tags": [
           "PTV Vissim",
           "LOS analysis",
           "Signal timing",
-          "3D model"
+          "3D model",
+          "ETABS",
+          "AutoCAD",
+          "BNBC 2020"
         ],
         "image": "assets/sathmatha-aerial.jpg",
         "image_alt": "3D aerial view of Bogura Sathmatha intersection with a five-arm X-type foot overbridge, signals and road markings",

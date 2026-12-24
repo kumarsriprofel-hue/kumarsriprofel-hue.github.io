@@ -512,3 +512,6 @@ form{position:relative}
 .seo-static p,.seo-static li{color:var(--ink-2);max-width:75ch}.seo-static ul{padding-left:20px}
 @keyframes seoShow{to{opacity:1}}
 .pub-link{display:flex;flex-wrap:wrap;gap:6px 22px}
+/* key numbers on light project cards (the base style is for the dark green featured card) */
+.project:not(.featured) .feat-stats div{background:var(--bg);border:1px solid var(--line)}
+.project:not(.featured) .feat-stats span{color:var(--ink-2);display:block;line-height:1.35}

@@ -127,10 +127,14 @@ def main():
     if new != text:
         idx.write_text(new, encoding="utf-8", newline="\n")
     today = datetime.date.today().isoformat()
+    # keep entries for the other pages (sub-apps such as /vehicle-count/) that were added by hand
+    sm = ROOT / "sitemap.xml"
+    existing = re.findall(r"<url>.*?</url>", sm.read_text(encoding="utf-8"), re.S) if sm.exists() else []
+    others = "".join(f"  {u}\n" for u in existing if f"<loc>{SITE}</loc>" not in u)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                f"  <url><loc>{SITE}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
-               "</urlset>\n")
+               f"{others}</urlset>\n")
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8", newline="\n")
     print("SEO content built:", "index.html updated" if new != text else "index.html unchanged", "+ sitemap.xml")
 

@@ -523,7 +523,7 @@
         "bullets": [
           "Collected traffic volume data and analysed LOS in PTV Vissim.",
           "Proposed a 3-phase fixed-time signal plan (80 s cycle) to improve flow and reduce congestion.",
-          "Built a 3D model of the proposed five-arm X-type foot overbridge, with signals and road markings.",
+          "Built a 3D model of the proposed 7-arm ring foot overbridge, with signals and road markings.",
           "Made a before-and-after 3D video of the intersection: today's intersection with no signal control versus the proposed overbridge and signal design."
         ],
         "stats": [],
@@ -540,8 +540,8 @@
         "link_label": "View project files",
         "slides": [],
         "slides_pdf": "",
-        "video": "assets/video/sathmatha-v2.mp4",
-        "video_poster": "assets/video/sathmatha-v2-poster.jpg"
+        "video": "assets/video/sathmatha-v13.mp4",
+        "video_poster": "assets/video/sathmatha-v13-poster.jpg"
       },
       {
         "featured": false,

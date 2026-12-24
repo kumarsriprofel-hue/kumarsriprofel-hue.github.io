@@ -612,6 +612,53 @@
       },
       {
         "featured": false,
+        "kind": "Structural · Course project, CE 4210",
+        "title": "Six-Storey Hospital Building",
+        "summary": "Planning and structural detailing of a six-storey reinforced concrete hospital, done for Structural Analysis & Design Sessional-IV at RUET. One floor plan brings outpatient, surgical, intensive care and diagnostic spaces together.",
+        "bullets": [
+          "Planned a 65' × 70' floor with consultation rooms, two medical-surgical rooms, a four-bed ICU, a laboratory and an 8 ft wide corridor.",
+          "Gave emergency cases their own route: a ramp from the ambulance bay reaches every floor, so stretchers and wheelchairs do not depend only on the lift.",
+          "Laid out a beam-column frame with 37 columns (34\" × 22\"), 62 beams and 24 two-way slab panels 5\" thick, with slab, corner and stair reinforcement detailed in the drawings.",
+          "Presented the building as a furnished 3D model, with a walkthrough video of 19 facilities."
+        ],
+        "stats": [
+          {
+            "value": "6",
+            "label": "Storeys"
+          },
+          {
+            "value": "65' × 70'",
+            "label": "Building plan"
+          },
+          {
+            "value": "37",
+            "label": "RC columns"
+          },
+          {
+            "value": "19",
+            "label": "Facilities in the video"
+          }
+        ],
+        "tags": [
+          "RC frame",
+          "Two-way slabs",
+          "Structural detailing",
+          "Hospital planning",
+          "SketchUp",
+          "Blender"
+        ],
+        "image": "assets/video/hospital-tour-poster.jpg",
+        "image_alt": "3D render of a six-storey hospital building with an emergency ramp and ambulance bay on its east side",
+        "image_focus": "50% 50%",
+        "video": "assets/video/hospital-tour.mp4",
+        "video_poster": "assets/video/hospital-tour-poster.jpg",
+        "slides": [],
+        "slides_pdf": "",
+        "link": "",
+        "link_label": ""
+      },
+      {
+        "featured": false,
         "kind": "Structural · RC building",
         "title": "B+9-Storied Residential Building",
         "summary": "",

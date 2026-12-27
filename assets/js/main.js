@@ -265,17 +265,8 @@
         }).join('') + '</div>' +
       '</div>';
   }
-  function renderDeck(pr) {
-    var stats = list(pr.stats).length ? '<div class="pub-stats deck-stats">' + list(pr.stats).map(function (s) { return '<div><strong>' + esc(s.value) + '</strong><span>' + esc(s.label) + '</span></div>'; }).join('') + '</div>' : '';
-    return '<article class="project deck reveal">' + renderViewer(pr.slides, pr.slides_pdf, pr.title) +
-      '<div class="pbody"><div class="deck-main">' +
-        '<span class="kind">' + esc(pr.kind) + '</span><h3>' + esc(pr.title) + '</h3>' +
-        (pr.summary ? '<p>' + fmt(pr.summary) + '</p>' : '') + ul(pr.bullets) +
-      '</div><div class="deck-side">' + stats + chips(pr.tags) + projectLink(pr) + '</div></div>' +
-    '</article>';
-  }
-  function initDecks() {
-    document.querySelectorAll('.viewer').forEach(function (v) {
+  function initDecks(scope) {
+    (scope || document).querySelectorAll('.viewer').forEach(function (v) {
       var slides; try { slides = JSON.parse(v.dataset.slides || '[]'); } catch (e) { slides = []; }
       if (!slides.length) return;
       var img = v.querySelector('.slide'), prev = v.querySelector('.prev'), next = v.querySelector('.next');
@@ -324,9 +315,9 @@
   }
 
   // ---------- project videos: autoplay muted while visible; one tap turns the sound on ----------
-  function initVideos() {
+  function initVideos(scope) {
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('.pic.vid').forEach(function (box) {
+    scope.querySelectorAll('.pic.vid').forEach(function (box) {
       var v = box.querySelector('video'), btn = box.querySelector('.snd'), label = btn.querySelector('span');
       v.muted = true;
       var userPaused = false;
@@ -356,18 +347,205 @@
     });
   }
 
+  // ---------- projects: drawing sheets that open into a full project view ----------
+  var PROJECTS = [];
+  function projectCats(pr) { return list(pr.categories).map(function (c) { return String(c || '').trim(); }).filter(Boolean); }
+  // projects without a picture get an elevation drawn from the storey count in their title
+  function elevation(pr) {
+    var m = /(\d+)[\s-]*stor/i.exec(pr.title || ''), n = Math.max(1, Math.min(14, m ? Number(m[1]) : 4));
+    var h = Math.min(46, 210 / n), w = 62, bays = 4, x0 = 400 - w * bays / 2, y0 = 292, d = '', i, dims = '';
+    for (i = 0; i <= bays; i++) d += 'M' + (x0 + i * w) + ' ' + (y0 + 16) + 'V' + (y0 - n * h);
+    for (i = 0; i <= n; i++) {
+      d += 'M' + (x0 - 10) + ' ' + (y0 - i * h) + 'H' + (x0 + bays * w + 10);
+      dims += 'M' + (x0 + bays * w + 34) + ' ' + (y0 - i * h) + 'h14';
+    }
+    dims += 'M' + (x0 + bays * w + 41) + ' ' + y0 + 'V' + (y0 - n * h) + 'M' + (x0 - 60) + ' ' + y0 + 'H' + (x0 + bays * w + 70);
+    for (i = 0; i <= bays; i++) dims += 'M' + (x0 + i * w - 14) + ' ' + (y0 + 16) + 'h28v8h-28z';
+    return '<svg class="elev" viewBox="' + [x0 - 90, y0 - n * h - 44, w * bays + 190, n * h + 96].join(' ') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="e2" pathLength="1" d="' + dims + '"/><path class="e1" pathLength="1" d="' + d + '"/></svg>';
+  }
+  function renderTile(pr, i) {
+    var vid = safeUrl(pr.video), img = safeUrl(pr.tile_image) || (vid && safeUrl(pr.video_poster)) || safeUrl(pr.image) || safeUrl(list(pr.slides)[0]);
+    var key = list(pr.stats)[0], n = list(pr.slides).length;
+    var badge = vid ? 'Video' : n ? n + ' slides' : '';
+    return '<article class="tile" data-i="' + i + '" data-cats="' + esc(JSON.stringify(projectCats(pr))) + '">' +
+      '<div class="sheet' + (img ? '' : ' drawn') + '">' +
+        (img ? '<img src="' + esc(img) + '" alt="' + esc(pr.image_alt || pr.title) + '" loading="lazy" data-focus="' + esc(pr.tile_image ? '' : pr.image_focus || '') + '">' +
+          (vid ? '<video muted loop playsinline preload="none" data-start="' + (Number(pr.tile_start) || 0) + '" src="' + esc(vid) + '" aria-hidden="true" tabindex="-1"></video>' : '') +
+          '<div class="bp" aria-hidden="true"><canvas></canvas></div><i class="scan" aria-hidden="true"></i>' : elevation(pr)) +
+        (badge ? '<span class="tag">' + esc(badge) + '</span>' : '') +
+      '</div>' +
+      '<div class="tblock"><div class="tb-main"><h3><button type="button" class="open" aria-haspopup="dialog">' + esc(pr.title) + '</button></h3><p>' + esc(String(pr.kind || '').split(' · ')[0]) + '</p></div>' +
+        (key ? '<div class="tb-key"><strong>' + esc(key.value) + '</strong><span>' + esc(key.label) + '</span></div>' : '') + '</div></article>';
+  }
   function renderProjects(ps) {
-    var items = list(ps.items).slice().sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
-    return '<section id="projects"><div class="wrap">' + head(ps.eyebrow, ps.heading) + '<div class="projects">' +
-      items.map(function (pr) {
-        if (list(pr.slides).length) return renderDeck(pr);
-        var stats = list(pr.stats).length ? '<div class="feat-stats">' + list(pr.stats).map(function (s) { return '<div><strong>' + esc(s.value) + '</strong><span>' + esc(s.label) + '</span></div>'; }).join('') + '</div>' : '';
-        var body = (pr.featured ? '<span class="feat-badge">★ Featured project</span>' : '') +
-          '<span class="kind">' + esc(pr.kind) + '</span><h3>' + esc(pr.title) + '</h3>' +
-          (pr.summary ? '<p>' + fmt(pr.summary) + '</p>' : '') + ul(pr.bullets);
-        return '<article class="project' + (pr.featured ? ' featured' : '') + (safeUrl(pr.video) ? ' has-video' : '') + ' reveal">' + projectPic(pr) +
-          '<div class="pbody">' + body + (pr.featured ? stats + chips(pr.tags) + projectLink(pr) : '<div class="pfoot">' + stats + chips(pr.tags) + projectLink(pr) + '</div>') + '</div></article>';
-      }).join('') + '</div></div></section>';
+    PROJECTS = list(ps.items).slice().sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
+    var cats = [];
+    PROJECTS.forEach(function (p) { projectCats(p).forEach(function (c) { if (cats.indexOf(c) < 0) cats.push(c); }); });
+    function fbtn(c, label, n) { return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (!c) + '">' + esc(label) + ' <span>' + n + '</span></button>'; }
+    return '<section id="projects"><div class="wrap">' + head(ps.eyebrow, ps.heading) +
+      '<div class="proj-bar">' + (cats.length > 1 ? '<div class="filters" role="group" aria-label="Show projects by type">' + fbtn('', 'All', PROJECTS.length) +
+        cats.map(function (c) { return fbtn(c, c, PROJECTS.filter(function (p) { return projectCats(p).indexOf(c) >= 0; }).length); }).join('') + '</div>' : '') +
+        '<p class="proj-hint"><span class="h-mouse">Move your mouse across a picture to see its drawing. Click to open the project.</span><span class="h-touch">Tap a project to open it.</span></p></div>' +
+      '<div class="tiles">' + PROJECTS.map(renderTile).join('') + '</div></div>' +
+      '<dialog class="pview" aria-labelledby="pv-title"><div class="pv-in"></div></dialog></section>';
+  }
+  function renderProjectView(pr, i) {
+    var media = list(pr.slides).length ? renderViewer(pr.slides, pr.slides_pdf, pr.title) : (safeUrl(pr.video) || safeUrl(pr.image)) ? projectPic(pr) : '<div class="sheet drawn play">' + elevation(pr) + '</div>';
+    var stats = list(pr.stats).length ? '<dl class="pv-stats">' + list(pr.stats).map(function (s) { return '<div><dd>' + esc(s.value) + '</dd><dt>' + esc(s.label) + '</dt></div>'; }).join('') + '</dl>' : '';
+    return '<div class="pv-bar"><span>Project ' + (i + 1) + ' of ' + PROJECTS.length + '</span><div>' +
+        '<button type="button" class="pv-btn" data-go="-1" aria-label="Previous project">' + CHEV_L + '</button>' +
+        '<button type="button" class="pv-btn" data-go="1" aria-label="Next project">' + CHEV_R + '</button>' +
+        '<button type="button" class="pv-btn pv-close" aria-label="Close project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
+      '<div class="pv-media">' + media + '</div>' +
+      '<div class="pv-body' + (stats ? '' : ' solo') + '"><div><p class="pv-kind">' + esc(pr.kind) + '</p><h2 id="pv-title">' + esc(pr.title) + '</h2>' +
+        (pr.summary ? '<p class="pv-sum">' + fmt(pr.summary) + '</p>' : '') + ul(pr.bullets) + projectLink(pr) + '</div>' +
+        '<div>' + stats + chips(pr.tags) + '</div></div>';
+  }
+  // turn a picture into a line drawing (edge detection on a small canvas, on this device only)
+  function drawBlueprint(img, cv) {
+    var w = Math.min(1200, img.naturalWidth), h = Math.round(img.naturalHeight * w / img.naturalWidth);
+    if (!w || !h) return;
+    cv.width = w; cv.height = h;
+    var c = cv.getContext('2d', { willReadFrequently: true });
+    c.filter = 'blur(.6px)'; c.drawImage(img, 0, 0, w, h); c.filter = 'none';
+    var src = c.getImageData(0, 0, w, h), s = src.data, L = new Float32Array(w * h), out = c.createImageData(w, h), o = out.data, x, y, k;
+    for (k = 0; k < L.length; k++) L[k] = s[k * 4] * .3 + s[k * 4 + 1] * .59 + s[k * 4 + 2] * .11;
+    for (y = 1; y < h - 1; y++) for (x = 1; x < w - 1; x++) {
+      k = y * w + x;
+      var a = L[k - w - 1], b = L[k - w], d = L[k - w + 1], e = L[k - 1], f = L[k + 1], g = L[k + w - 1], i = L[k + w], j = L[k + w + 1];
+      var gx = d + 2 * f + j - a - 2 * e - g, gy = g + 2 * i + j - a - 2 * b - d, m = Math.sqrt(gx * gx + gy * gy);
+      o[k * 4] = 226; o[k * 4 + 1] = 242; o[k * 4 + 2] = 231; o[k * 4 + 3] = Math.max(0, Math.min(255, (m - 40) * 1.7));
+    }
+    c.putImageData(out, 0, 0);
+  }
+  function initProjects() {
+    var sec = document.getElementById('projects'); if (!sec) return;
+    var grid = sec.querySelector('.tiles'), tiles = [].slice.call(grid.querySelectorAll('.tile')), dlg = sec.querySelector('.pview'), inner = dlg.querySelector('.pv-in');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, io = 'IntersectionObserver' in window;
+    var morph = !calm && !!document.startViewTransition;
+    function setW(sheet, v) { sheet.style.setProperty('--w', v + '%'); }
+
+    // rows alternate between wide and narrow sheets, and always end full
+    function layout() {
+      var vis = tiles.filter(function (t) { return !t.hidden; }), left = vis.length, spans = [], step = 0;
+      var rows = [[4, 2], [2, 2, 2], [2, 4], [2, 2, 2]];
+      while (left > 0) {
+        var r = left === 1 ? [6] : left === 2 ? (step ? [2, 4] : [4, 2]) : left === 3 ? [2, 2, 2] : left === 4 ? [4, 2] : rows[step % 4];
+        spans = spans.concat(r); left -= r.length; step++;
+      }
+      vis.forEach(function (t, i) { t.dataset.span = spans[i]; });
+    }
+    layout();
+
+    function startFilm(sheet) {
+      var v = sheet.querySelector('video');
+      if (v && v.dataset.on && sheet.dataset.film && !dlg.open) v.play().catch(function () {});
+    }
+    // drawing -> finished picture, once, when the sheet comes into view
+    function built(sheet) {
+      var img = sheet.querySelector('img');
+      if (!img) { sheet.classList.add('play'); return; }
+      function go() {
+        if (sheet.dataset.ready) return; sheet.dataset.ready = '1';
+        try { drawBlueprint(img, sheet.querySelector('canvas')); } catch (e) { sheet.classList.add('flat'); }
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          sheet.classList.add('run'); setW(sheet, 0);
+          setTimeout(function () { sheet.classList.remove('run'); sheet.classList.add('done'); }, 1900);
+          setTimeout(function () { sheet.dataset.film = '1'; startFilm(sheet); }, 2600);   // let the finished picture be seen before its video starts
+        }); });
+      }
+      if (img.complete && img.naturalWidth) go(); else { img.addEventListener('load', go, { once: true }); img.addEventListener('error', function () { sheet.classList.add('flat'); }, { once: true }); }
+    }
+    var sheets = tiles.map(function (t) { return t.querySelector('.sheet'); });
+    if (calm || !io) sheets.forEach(function (s) { s.classList.add('flat', 'play', 'done'); });
+    else {
+      var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { built(e.target); seen.unobserve(e.target); } }); }, { threshold: .35 });
+      sheets.forEach(function (s) { seen.observe(s); });
+      var play = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target.querySelector('video');
+          v.dataset.on = e.isIntersecting ? '1' : '';
+          if (e.isIntersecting) startFilm(e.target); else v.pause();
+        });
+      }, { threshold: .5 });
+      sheets.forEach(function (s) {
+        var v = s.querySelector('video'); if (!v) return;
+        v.addEventListener('loadedmetadata', function () { if (Number(v.dataset.start)) v.currentTime = Number(v.dataset.start); }, { once: true });   // skip title cards
+        v.addEventListener('timeupdate', function () { if (!v.seeking && v.currentTime > Math.max(.1, Number(v.dataset.start) - 1)) v.classList.add('on'); });
+        play.observe(s);
+      });
+    }
+    function tileVideos(on) { sheets.forEach(function (s) { var v = s.querySelector('video'); if (!v) return; if (on) startFilm(s); else v.pause(); }); }
+
+    // the scan line follows the mouse
+    tiles.forEach(function (t, i) {
+      var s = sheets[i];
+      if (s.querySelector('img') && !calm) {
+        t.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse' || !s.classList.contains('done')) return;
+          var r = s.getBoundingClientRect(); s.classList.add('live');
+          setW(s, Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1));
+        });
+        t.addEventListener('pointerleave', function () { if (s.classList.contains('live')) { s.classList.remove('live'); setW(s, 0); } });
+      }
+      t.querySelector('.open').addEventListener('click', function () { open(i); });
+    });
+
+    // filters: sheets slide to their new places
+    var fb = [].slice.call(sec.querySelectorAll('.filters button'));
+    fb.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        function apply() {
+          fb.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          tiles.forEach(function (t) { t.hidden = !!b.dataset.cat && JSON.parse(t.dataset.cats).indexOf(b.dataset.cat) < 0; });
+          layout();
+        }
+        if (!morph) return apply();
+        tiles.forEach(function (t, i) { t.style.viewTransitionName = 'tile-' + i; });
+        var ft = document.startViewTransition(apply); ft.ready.catch(function () {});
+        ft.finished.catch(function () {}).then(function () { tiles.forEach(function (t) { t.style.viewTransitionName = ''; }); });
+      });
+    });
+
+    // full project view
+    var cur = 0, pushed = false;
+    function fill(i) {
+      cur = i; inner.innerHTML = renderProjectView(PROJECTS[i], i); dlg.scrollTop = 0;
+      inner.querySelectorAll('img[data-focus]').forEach(function (m) { if (m.dataset.focus) m.style.objectPosition = m.dataset.focus; });
+      initDecks(inner); initVideos(inner);
+    }
+    function swap(fromEl, change, toEl) {
+      if (!morph || !fromEl) { change(); return; }
+      fromEl.style.viewTransitionName = 'proj';
+      var after, vt = document.startViewTransition(function () { fromEl.style.viewTransitionName = ''; change(); after = toEl(); if (after) after.style.viewTransitionName = 'proj'; });
+      vt.ready.catch(function () {});
+      vt.finished.catch(function () {}).then(function () { if (after) after.style.viewTransitionName = ''; });
+    }
+    function media() { return inner.querySelector('.pv-media'); }
+    function open(i) {
+      tileVideos(false);
+      swap(sheets[i], function () { fill(i); dlg.showModal(); root.classList.add('locked'); }, media);
+      try { history.pushState({ project: i }, ''); pushed = true; } catch (e) {}
+    }
+    function shut() {
+      if (!dlg.open) return;
+      var t = tiles[cur], onScreen = !t.hidden && t.getBoundingClientRect().bottom > 0 && t.getBoundingClientRect().top < innerHeight;
+      swap(onScreen ? media() : null, function () {
+        dlg.close(); inner.innerHTML = ''; root.classList.remove('locked');
+        if (!t.hidden) t.querySelector('.open').focus({ preventScroll: true });
+        tileVideos(true);
+      }, function () { return sheets[cur]; });
+    }
+    // the phone's Back button closes the project instead of leaving the site
+    function leave() { if (pushed) { pushed = false; history.back(); } else shut(); }
+    addEventListener('popstate', function () { pushed = false; shut(); });
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); leave(); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.closest('.pv-close')) return leave();
+      var g = e.target.closest('[data-go]');
+      if (g) { var d = Number(g.dataset.go); fill((cur + d + PROJECTS.length) % PROJECTS.length); var b = inner.querySelector('[data-go="' + d + '"]'); if (b) b.focus(); }
+    });
   }
 
   function renderPublications(pb) {
@@ -431,7 +609,7 @@
     document.querySelectorAll('img[data-focus]').forEach(function (img) { if (img.dataset.focus) img.style.objectPosition = img.dataset.focus; });
 
     initDecks();
-    initVideos();
+    initProjects();
     initFounder();
     initAcademics();
     var labEl = document.querySelector('#lab .lab');

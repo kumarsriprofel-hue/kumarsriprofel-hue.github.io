@@ -913,7 +913,12 @@
         "slides": [],
         "slides_pdf": "",
         "video": "assets/video/holcim-hq.mp4",
-        "video_poster": "assets/video/holcim-hq-poster.jpg"
+        "video_poster": "assets/video/holcim-hq-poster.jpg",
+        "categories": [
+          "Structural design"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -974,7 +979,12 @@
         "link": "",
         "link_label": "",
         "video": "",
-        "video_poster": ""
+        "video_poster": "",
+        "categories": [
+          "Data & AI"
+        ],
+        "tile_image": "assets/tiles/churn.jpg",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1020,7 +1030,12 @@
         "slides": [],
         "slides_pdf": "",
         "link": "https://kumarsriprofel-hue.github.io/bichhat-field-app/",
-        "link_label": "Open the research app"
+        "link_label": "Open the research app",
+        "categories": [
+          "Apps"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1067,7 +1082,12 @@
         "slides": [],
         "slides_pdf": "",
         "link": "https://kumarsriprofel-hue.github.io/bandh-survey/",
-        "link_label": "Open the research app"
+        "link_label": "Open the research app",
+        "categories": [
+          "Apps"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1114,7 +1134,14 @@
         "slides": [],
         "slides_pdf": "",
         "link": "https://kumarsriprofel-hue.github.io/vehicle-count/",
-        "link_label": "Open the vehicle counter"
+        "link_label": "Open the vehicle counter",
+        "categories": [
+          "Traffic & roads",
+          "Apps",
+          "Data & AI"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1143,7 +1170,13 @@
         "slides": [],
         "slides_pdf": "",
         "link": "https://kumarsriprofel-hue.github.io/roadsight/",
-        "link_label": "Open RoadSight"
+        "link_label": "Open RoadSight",
+        "categories": [
+          "Traffic & roads",
+          "Apps"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1192,7 +1225,13 @@
         "slides": [],
         "slides_pdf": "",
         "video": "assets/video/sathmatha-v13.mp4",
-        "video_poster": "assets/video/sathmatha-v13-poster.jpg"
+        "video_poster": "assets/video/sathmatha-v13-poster.jpg",
+        "categories": [
+          "Traffic & roads",
+          "Structural design"
+        ],
+        "tile_image": "assets/tiles/sathmatha.jpg",
+        "tile_start": 30
       },
       {
         "featured": false,
@@ -1238,7 +1277,12 @@
         "slides": [],
         "slides_pdf": "",
         "link": "https://drive.google.com/drive/folders/1QCNl10Pt0njUVrlzINOHQn-PczUvVBwh?usp=sharing",
-        "link_label": "View models, drawings & brief"
+        "link_label": "View models, drawings & brief",
+        "categories": [
+          "Structural design"
+        ],
+        "tile_image": "assets/tiles/fptp.jpg",
+        "tile_start": 24
       },
       {
         "featured": false,
@@ -1285,7 +1329,12 @@
         "slides": [],
         "slides_pdf": "",
         "link": "",
-        "link_label": ""
+        "link_label": "",
+        "categories": [
+          "Structural design"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1310,7 +1359,12 @@
         "slides": [],
         "slides_pdf": "",
         "video": "",
-        "video_poster": ""
+        "video_poster": "",
+        "categories": [
+          "Structural design"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1335,7 +1389,12 @@
         "slides": [],
         "slides_pdf": "",
         "video": "",
-        "video_poster": ""
+        "video_poster": "",
+        "categories": [
+          "Structural design"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       },
       {
         "featured": false,
@@ -1360,7 +1419,12 @@
         "slides": [],
         "slides_pdf": "",
         "video": "",
-        "video_poster": ""
+        "video_poster": "",
+        "categories": [
+          "Structural design"
+        ],
+        "tile_image": "",
+        "tile_start": 0
       }
     ]
   },

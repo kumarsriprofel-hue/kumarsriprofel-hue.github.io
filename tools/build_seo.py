@@ -54,6 +54,13 @@ def build_static(d):
         for it in ex["items"]:
             out.append(f'<li><strong>{e(it.get("title"))}</strong> – {e(it.get("org"))} ({e(it.get("when"))})</li>')
         out.append("</ul>")
+    ac = d.get("academics", {})
+    if ac.get("semesters"):
+        out.append(f'<h2>{e(ac.get("eyebrow") or "Academic results")}</h2><ul>')
+        out.append(f'<li><strong>{e(ac.get("degree"))}</strong> – {e(ac.get("university"))}, CGPA {e(ac.get("cgpa"))} / {e(ac.get("cgpa_scale"))}</li>')
+        for it in ac.get("school", []):
+            out.append(f'<li><strong>{e(it.get("full"))} ({e(it.get("exam"))}) {e(it.get("year"))}</strong> – {e(it.get("institution"))}, GPA {e(it.get("gpa"))} / 5.00</li>')
+        out.append("</ul>")
     if pr.get("items"):
         out.append(f'<h2>{e(pr.get("eyebrow") or "Projects")}</h2>')
         for it in pr["items"]:

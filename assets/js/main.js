@@ -138,6 +138,87 @@
       }).join('') + '</div></div></section>';
   }
 
+  // ---------- academic results ----------
+  function gradeCls(g) { g = String(g || '').charAt(0).toUpperCase(); return g === 'A' ? 'ga' : g === 'B' ? 'gb' : 'gc'; }
+  function grade(g) { return '<span class="gr ' + gradeCls(g) + '">' + esc(String(g || '').replace('-', '−')) + '</span>'; }
+  function docLink(u, label, title) {
+    u = safeUrl(u);
+    return u ? '<a class="p-link" href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="' + esc(label + ': ' + title) + '">' + esc(label) + ' <i>' + ARROW + '</i></a>' : '';
+  }
+  function renderAcademics(a) {
+    if (!a || !list(a.semesters).length) return '';
+    var sems = list(a.semesters), scale = Number(a.cgpa_scale) || 4, credits = 0, courses = 0, best = sems[0], open = 0;
+    sems.forEach(function (s, i) {
+      credits += Number(s.credits) || 0; courses += list(s.courses).length;
+      if (Number(s.gpa) > Number(best.gpa)) best = s;
+      if (list(s.courses).length) open = i;                    // start on the newest semester that has course grades
+    });
+    function pct(v) { return Math.max(0, Math.min(100, (Number(v) || 0) / scale * 100)); }
+    var bars = sems.map(function (s, i) {
+      return '<button type="button" class="sem' + (s === best ? ' best' : '') + '" role="tab" id="sem-t' + i + '" aria-controls="sem-p' + i + '" aria-selected="' + (i === open) + '" tabindex="' + (i === open ? 0 : -1) + '" aria-label="' + esc(s.name + ', GPA ' + s.gpa) + '">' +
+        '<b>' + esc(s.gpa) + '</b><span class="col"><i data-h="' + pct(s.gpa) + '"></i></span><small>' + esc(s.short || s.name) + '</small></button>';
+    }).join('');
+    var panels = sems.map(function (s, i) {
+      var rows = list(s.courses).map(function (c) {
+        return '<tr><td class="code">' + esc(c.code) + '</td><th scope="row">' + esc(c.title) + '</th><td class="num">' + esc(c.credit) + '</td><td class="g">' + grade(c.grade) + '</td></tr>';
+      }).join('');
+      return '<div class="sem-panel" role="tabpanel" id="sem-p' + i + '" aria-labelledby="sem-t' + i + '"' + (i === open ? '' : ' hidden') + '>' +
+        '<div class="sem-head"><h3>' + esc(s.name) + '</h3><dl><div><dt>GPA</dt><dd>' + esc(s.gpa) + '</dd></div><div><dt>CGPA</dt><dd>' + esc(s.cgpa) + '</dd></div>' +
+          (s.credits ? '<div><dt>Credits</dt><dd>' + esc(s.credits) + '</dd></div>' : '') + '</dl></div>' +
+        (rows ? '<table class="marks"><thead><tr><th scope="col" class="code">Course</th><th scope="col">Title</th><th scope="col" class="num">Credit</th><th scope="col" class="g">Grade</th></tr></thead><tbody>' + rows + '</tbody></table>' : '') +
+        (s.note ? '<p class="sem-note">' + fmt(s.note) + '</p>' : '') + docLink(s.document, 'View grade sheet', s.name) + '</div>';
+    }).join('');
+    var school = list(a.school).map(function (x) {
+      var hasMarks = list(x.subjects).some(function (s) { return s.marks; });
+      var rows = list(x.subjects).map(function (s) {
+        return '<tr><th scope="row">' + esc(s.subject) + '</th>' + (hasMarks ? '<td class="num">' + esc(s.marks) + '</td>' : '') + '<td class="g">' + grade(s.grade) + '</td></tr>';
+      }).join('');
+      return '<article class="sch reveal"><div class="sch-top"><div><span class="kind">' + esc(x.exam) + ' · ' + esc(x.year) + '</span><h3>' + esc(x.full) + '</h3></div>' +
+          '<p class="sch-gpa"><strong>' + esc(x.gpa) + '</strong><span>GPA / 5.00</span></p></div>' +
+        '<p class="sch-org">' + esc(x.institution) + '<br>' + esc(x.board) + (x.group ? ' · ' + esc(x.group) + ' group' : '') + '</p>' +
+        (x.award ? '<p class="sch-award">★ ' + esc(x.award) + '</p>' : '') +
+        (rows ? '<details><summary>' + list(x.subjects).length + ' subjects' + (hasMarks ? ' with marks' : '') + '</summary><table class="marks"><thead><tr><th scope="col">Subject</th>' + (hasMarks ? '<th scope="col" class="num">Marks</th>' : '') + '<th scope="col" class="g">Grade</th></tr></thead><tbody>' + rows + '</tbody></table></details>' : '') +
+        docLink(x.document, 'View grade sheet', x.exam) + '</article>';
+    }).join('');
+    return '<section id="results"><div class="wrap">' + head(a.eyebrow, a.heading) +
+      '<div class="res"><div class="res-sum reveal">' +
+          '<div class="dial" data-p="' + pct(a.cgpa) + '"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="86"/><circle class="val" cx="100" cy="100" r="86"/></svg><div><strong>' + esc(a.cgpa) + '</strong><span>CGPA / ' + esc(a.cgpa_scale) + '</span></div></div>' +
+          '<h3>' + esc(a.degree) + '</h3><p>' + esc(a.university) + '<br>' + esc(a.session) + '</p>' +
+          '<dl><div><dt>Best semester GPA</dt><dd>' + esc(best.gpa) + '</dd></div><div><dt>Courses on grade sheets</dt><dd>' + courses + '</dd></div><div><dt>Credits on grade sheets</dt><dd>' + credits.toFixed(1) + '</dd></div></dl>' +
+          (a.status ? '<p class="res-status">' + fmt(a.status) + '</p>' : '') +
+        '</div>' +
+        '<div class="res-main reveal"><p class="res-hint">GPA by semester, out of ' + esc(a.cgpa_scale) + '. Choose a semester to see its courses.</p>' +
+          '<div class="sems" role="tablist" aria-label="Semesters">' + bars + '</div>' + panels + '</div></div>' +
+      (school ? '<h3 class="sch-title reveal">' + esc(a.school_heading || 'School & college') + '</h3><div class="sch-grid">' + school + '</div>' : '') +
+      (a.privacy_note ? '<p class="res-privacy reveal">' + fmt(a.privacy_note) + '</p>' : '') +
+      '</div></section>';
+  }
+  function initAcademics() {
+    var box = document.querySelector('#results .res');
+    if (!box) return;
+    var tabs = [].slice.call(box.querySelectorAll('.sem')), panels = [].slice.call(box.querySelectorAll('.sem-panel'));
+    function pick(i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length, k = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (k >= 0) { e.preventDefault(); pick(k, true); }
+      });
+    });
+    var done = false;
+    function fill() {
+      if (done) return; done = true;
+      box.querySelectorAll('.col i').forEach(function (b) { b.style.height = b.dataset.h + '%'; });
+      var d = box.querySelector('.dial'); d.querySelector('.val').style.strokeDashoffset = 540.4 * (1 - d.dataset.p / 100);
+    }
+    if (!('IntersectionObserver' in window)) return fill();
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { fill(); io.disconnect(); } }, { threshold: .05 });
+    io.observe(box);
+  }
+
   function projectLink(pr) {
     var u = safeUrl(pr.link);
     return u ? '<a class="p-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(pr.link_label || 'View project') + ' <i>' + ARROW + '</i></a>' : '';
@@ -352,6 +433,7 @@
     initDecks();
     initVideos();
     initFounder();
+    initAcademics();
     var labEl = document.querySelector('#lab .lab');
     if (labEl && window.PKLab) window.PKLab.init(labEl);
 
@@ -605,7 +687,7 @@
     document.getElementById('foot-loc').textContent = p.location || '';
     document.getElementById('app').innerHTML =
       renderHero(p, data.founder) + renderMarquee(data.marquee || {}) + renderAbout(data.about || {}, p) + renderFounder(data.founder) +
-      renderSkills(data.skills || {}) + renderExperience(data.experience || {}) +
+      renderSkills(data.skills || {}) + renderExperience(data.experience || {}) + renderAcademics(data.academics) +
       renderProjects(data.projects || {}) + renderLab(data.lab) + renderPublications(data.publications || {}) + renderContact(data.contact || {}, p);
     // hide nav links for empty sections
     document.querySelectorAll('#links a[href^="#"]').forEach(function (a) {

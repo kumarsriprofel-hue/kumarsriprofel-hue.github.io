@@ -13,7 +13,7 @@
     "cv": "assets/Profal-Kumar-CV.pdf",
     "photo": "assets/profal-cutout.png",
     "about_photo": "assets/profal-cutout.png",
-    "cgpa": "3.77",
+    "cgpa": "3.45",
     "cgpa_label": "CGPA / 4.00",
     "badge_ring_text": "CIVIL ENGINEERING · RUET · B.Sc. CE ·",
     "badge_center": "CE RUET",
@@ -52,7 +52,7 @@
     ],
     "stats": [
       {
-        "value": "3.77",
+        "value": "3.45",
         "label": "CGPA out of 4.00"
       },
       {
@@ -227,7 +227,7 @@
         "icon": "education",
         "when": "Dec 2022 – Present · Rajshahi",
         "title": "B.Sc. in Civil Engineering",
-        "org": "Rajshahi University of Engineering and Technology (RUET) · CGPA 3.77 / 4.00",
+        "org": "Rajshahi University of Engineering and Technology (RUET) · CGPA 3.45 / 4.00",
         "bullets": [
           "Major: Structural Engineering · Minor: Water Resources Engineering"
         ],
@@ -236,6 +236,636 @@
         "note": "Thermal Performance Enhancement of Asphalt Pavements Using Polymer-Modified Bitumen: A Bangladesh Perspective"
       }
     ]
+  },
+  "academics": {
+    "eyebrow": "Academic results",
+    "heading": "My *results*, semester by semester",
+    "degree": "B.Sc. in Civil Engineering",
+    "university": "Rajshahi University of Engineering & Technology (RUET)",
+    "session": "Session 2021–2022",
+    "cgpa": "3.45",
+    "cgpa_scale": "4.00",
+    "status": "After 7 of 8 semesters. The final semester (4th year, even) is in progress.",
+    "semesters": [
+      {
+        "name": "1st year, odd",
+        "short": "Y1 odd",
+        "credits": "21.00",
+        "gpa": "3.44",
+        "cgpa": "3.44",
+        "note": "",
+        "document": "assets/results/ruet-year-1-odd.jpg",
+        "courses": [
+          {
+            "code": "CE 1101",
+            "title": "Surveying",
+            "credit": "4.00",
+            "grade": "A-"
+          },
+          {
+            "code": "Chem 1101",
+            "title": "Chemistry",
+            "credit": "3.00",
+            "grade": "B+"
+          },
+          {
+            "code": "Phy 1101",
+            "title": "Physics-I",
+            "credit": "3.00",
+            "grade": "A-"
+          },
+          {
+            "code": "Math 1101",
+            "title": "Mathematics-I",
+            "credit": "3.00",
+            "grade": "A+"
+          },
+          {
+            "code": "Hum 1101",
+            "title": "English",
+            "credit": "2.00",
+            "grade": "B+"
+          },
+          {
+            "code": "CE 1100",
+            "title": "Civil Engineering Drawing",
+            "credit": "1.50",
+            "grade": "A-"
+          },
+          {
+            "code": "MES 1132",
+            "title": "Mechanical Engineering Shops",
+            "credit": "1.50",
+            "grade": "A-"
+          },
+          {
+            "code": "Chem 1102",
+            "title": "Chemistry Sessional",
+            "credit": "1.50",
+            "grade": "B+"
+          },
+          {
+            "code": "Hum 1102",
+            "title": "Developing English Language Skills",
+            "credit": "1.50",
+            "grade": "B-"
+          }
+        ]
+      },
+      {
+        "name": "1st year, even",
+        "short": "Y1 even",
+        "credits": "19.50",
+        "gpa": "3.38",
+        "cgpa": "3.41",
+        "note": "",
+        "document": "assets/results/ruet-year-1-even.jpg",
+        "courses": [
+          {
+            "code": "CE 1201",
+            "title": "Engineering Mechanics",
+            "credit": "4.00",
+            "grade": "B"
+          },
+          {
+            "code": "EEE 1241",
+            "title": "Basic Electrical Engineering",
+            "credit": "3.00",
+            "grade": "A+"
+          },
+          {
+            "code": "Hum 1201",
+            "title": "Bangladesh Studies",
+            "credit": "2.00",
+            "grade": "A-"
+          },
+          {
+            "code": "Phy 1201",
+            "title": "Physics-II",
+            "credit": "3.00",
+            "grade": "B-"
+          },
+          {
+            "code": "Math 1201",
+            "title": "Mathematics-II",
+            "credit": "3.00",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 1202",
+            "title": "Practical Surveying",
+            "credit": "1.50",
+            "grade": "B+"
+          },
+          {
+            "code": "CE 1200",
+            "title": "Computer Aided Drafting",
+            "credit": "1.50",
+            "grade": "A"
+          },
+          {
+            "code": "Phy 1202",
+            "title": "Physics Sessional",
+            "credit": "1.50",
+            "grade": "B-"
+          }
+        ]
+      },
+      {
+        "name": "2nd year, odd",
+        "short": "Y2 odd",
+        "credits": "20.50",
+        "gpa": "3.05",
+        "cgpa": "3.29",
+        "note": "",
+        "document": "assets/results/ruet-year-2-odd.jpg",
+        "courses": [
+          {
+            "code": "CE 2103",
+            "title": "Engineering Materials",
+            "credit": "4.00",
+            "grade": "B"
+          },
+          {
+            "code": "CE 2111",
+            "title": "Mechanics of Materials-I",
+            "credit": "3.00",
+            "grade": "C+"
+          },
+          {
+            "code": "CE 2121",
+            "title": "Fluid Mechanics",
+            "credit": "4.00",
+            "grade": "C+"
+          },
+          {
+            "code": "Math 2101",
+            "title": "Mathematics-III",
+            "credit": "3.00",
+            "grade": "B+"
+          },
+          {
+            "code": "Hum 2101",
+            "title": "Sociology & Government",
+            "credit": "2.00",
+            "grade": "B+"
+          },
+          {
+            "code": "CE 2104",
+            "title": "Engineering Materials Sessional",
+            "credit": "1.50",
+            "grade": "A"
+          },
+          {
+            "code": "CE 2110",
+            "title": "Details of Construction",
+            "credit": "1.50",
+            "grade": "A"
+          },
+          {
+            "code": "CE 2122",
+            "title": "Fluid Mechanics Sessional",
+            "credit": "1.50",
+            "grade": "A"
+          }
+        ]
+      },
+      {
+        "name": "2nd year, even",
+        "short": "Y2 even",
+        "credits": "20.00",
+        "gpa": "3.49",
+        "cgpa": "3.34",
+        "note": "",
+        "document": "assets/results/ruet-year-2-even.jpg",
+        "courses": [
+          {
+            "code": "CE 2201",
+            "title": "Numerical Methods & Computer Programming",
+            "credit": "4.00",
+            "grade": "B+"
+          },
+          {
+            "code": "CE 2203",
+            "title": "Engineering Geology and Geomorphology",
+            "credit": "2.00",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 2213",
+            "title": "Mechanics of Materials-II",
+            "credit": "3.00",
+            "grade": "B"
+          },
+          {
+            "code": "Math 2201",
+            "title": "Mathematics-IV",
+            "credit": "3.00",
+            "grade": "A+"
+          },
+          {
+            "code": "Hum 2201",
+            "title": "Accounting & Economics",
+            "credit": "2.00",
+            "grade": "B+"
+          },
+          {
+            "code": "CE 2202",
+            "title": "Numerical Methods & Computer Programming Sessional",
+            "credit": "1.50",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 2214",
+            "title": "Mechanics of Materials Sessional",
+            "credit": "1.50",
+            "grade": "A-"
+          },
+          {
+            "code": "CE 2220",
+            "title": "Details of Estimating",
+            "credit": "1.50",
+            "grade": "A"
+          },
+          {
+            "code": "CE 2252",
+            "title": "Planning, Architecture and Engineering Systems",
+            "credit": "1.50",
+            "grade": "B"
+          }
+        ]
+      },
+      {
+        "name": "3rd year, odd",
+        "short": "Y3 odd",
+        "credits": "22.00",
+        "gpa": "3.47",
+        "cgpa": "3.37",
+        "note": "",
+        "document": "assets/results/ruet-year-3-odd.jpg",
+        "courses": [
+          {
+            "code": "CE 3111",
+            "title": "Structural Analysis & Design",
+            "credit": "4.00",
+            "grade": "A-"
+          },
+          {
+            "code": "CE 3115",
+            "title": "Reinforced Concrete-I",
+            "credit": "3.00",
+            "grade": "A"
+          },
+          {
+            "code": "CE 3121",
+            "title": "Engineering Hydraulics",
+            "credit": "3.00",
+            "grade": "B"
+          },
+          {
+            "code": "CE 3131",
+            "title": "Geotechnical Engineering-I",
+            "credit": "3.00",
+            "grade": "A"
+          },
+          {
+            "code": "CE 3141",
+            "title": "Environmental Engineering-I",
+            "credit": "3.00",
+            "grade": "B-"
+          },
+          {
+            "code": "CE 3112",
+            "title": "Structural Analysis & Design Sessional-I",
+            "credit": "1.50",
+            "grade": "A-"
+          },
+          {
+            "code": "CE 3122",
+            "title": "Engineering Hydraulics Sessional",
+            "credit": "1.50",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 3132",
+            "title": "Geotechnical Engineering Sessional-I",
+            "credit": "1.50",
+            "grade": "A"
+          },
+          {
+            "code": "CE 3142",
+            "title": "Environmental Engineering Sessional-I",
+            "credit": "1.50",
+            "grade": "A"
+          }
+        ]
+      },
+      {
+        "name": "3rd year, even",
+        "short": "Y3 even",
+        "credits": "19.50",
+        "gpa": "3.77",
+        "cgpa": "3.43",
+        "note": "",
+        "document": "assets/results/ruet-year-3-even.jpg",
+        "courses": [
+          {
+            "code": "CE 3205",
+            "title": "Transportation Planning and Traffic Engineering",
+            "credit": "3.00",
+            "grade": "B+"
+          },
+          {
+            "code": "CE 3213",
+            "title": "Design of Steel Structures",
+            "credit": "3.00",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 3217",
+            "title": "Reinforced Concrete-II",
+            "credit": "3.00",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 3221",
+            "title": "Hydrology, Irrigation and Flood Management",
+            "credit": "3.00",
+            "grade": "A"
+          },
+          {
+            "code": "CE 3233",
+            "title": "Geotechnical Engineering-II",
+            "credit": "3.00",
+            "grade": "A-"
+          },
+          {
+            "code": "CE 3218",
+            "title": "Reinforced Concrete Sessional-II",
+            "credit": "1.50",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 3222",
+            "title": "Water Resources Engineering Sessional",
+            "credit": "1.50",
+            "grade": "A+"
+          },
+          {
+            "code": "CE 3234",
+            "title": "Geotechnical Engineering Sessional-II",
+            "credit": "1.50",
+            "grade": "A+"
+          }
+        ]
+      },
+      {
+        "name": "4th year, odd",
+        "short": "Y4 odd",
+        "credits": "",
+        "gpa": "3.60",
+        "cgpa": "3.45",
+        "note": "The official grade sheet has not been issued yet. Course grades will be added when it arrives.",
+        "document": "",
+        "courses": []
+      }
+    ],
+    "school_heading": "School & college",
+    "school": [
+      {
+        "exam": "HSC",
+        "full": "Higher Secondary Certificate",
+        "year": "2021",
+        "gpa": "5.00",
+        "group": "Science",
+        "institution": "Kaliganj Govt. College, Satkhira",
+        "board": "Jashore Board",
+        "award": "",
+        "document": "assets/results/hsc-2021.jpg",
+        "subjects": [
+          {
+            "subject": "Bangla",
+            "marks": "170 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "English",
+            "marks": "168 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "Physics",
+            "marks": "187 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "Chemistry",
+            "marks": "194 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "Higher Mathematics",
+            "marks": "192 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "Biology",
+            "marks": "180 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "ICT",
+            "marks": "92 / 100",
+            "grade": "A+"
+          }
+        ]
+      },
+      {
+        "exam": "SSC",
+        "full": "Secondary School Certificate",
+        "year": "2019",
+        "gpa": "5.00",
+        "group": "Science",
+        "institution": "Sreekala Secondary School, Satkhira",
+        "board": "Jashore Board",
+        "award": "",
+        "document": "assets/results/ssc-2019.jpg",
+        "subjects": [
+          {
+            "subject": "Bangla",
+            "marks": "171 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "English",
+            "marks": "165 / 200",
+            "grade": "A+"
+          },
+          {
+            "subject": "Mathematics",
+            "marks": "92 / 100",
+            "grade": "A+"
+          },
+          {
+            "subject": "Higher Mathematics",
+            "marks": "89 / 100",
+            "grade": "A+"
+          },
+          {
+            "subject": "Physics",
+            "marks": "88 / 100",
+            "grade": "A+"
+          },
+          {
+            "subject": "Chemistry",
+            "marks": "84 / 100",
+            "grade": "A+"
+          },
+          {
+            "subject": "Biology",
+            "marks": "86 / 100",
+            "grade": "A+"
+          },
+          {
+            "subject": "Bangladesh & Global Studies",
+            "marks": "76 / 100",
+            "grade": "A"
+          },
+          {
+            "subject": "Hindu Religion & Moral Education",
+            "marks": "82 / 100",
+            "grade": "A+"
+          },
+          {
+            "subject": "ICT",
+            "marks": "46 / 50",
+            "grade": "A+"
+          },
+          {
+            "subject": "Physical Education, Health & Sports",
+            "marks": "90 / 100",
+            "grade": "A+"
+          },
+          {
+            "subject": "Career Education",
+            "marks": "45 / 50",
+            "grade": "A+"
+          }
+        ]
+      },
+      {
+        "exam": "JSC",
+        "full": "Junior School Certificate",
+        "year": "2016",
+        "gpa": "5.00",
+        "group": "",
+        "institution": "Sreekala Secondary School, Satkhira",
+        "board": "Jashore Board",
+        "award": "General scholarship",
+        "document": "assets/results/jsc-2016.jpg",
+        "subjects": [
+          {
+            "subject": "Bangla",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "English",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Mathematics",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Science",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Bangladesh & Global Studies",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Hindu Religion & Moral Education",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Physical Education & Health",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Arts & Crafts",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "ICT",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Work & Life Oriented Education",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Agriculture Studies",
+            "marks": "",
+            "grade": "A+"
+          }
+        ]
+      },
+      {
+        "exam": "PSC",
+        "full": "Primary School Certificate",
+        "year": "2013",
+        "gpa": "4.75",
+        "group": "",
+        "institution": "Primary school, Kaliganj, Satkhira",
+        "board": "Directorate of Primary Education",
+        "award": "",
+        "document": "assets/results/psc-2013.jpg",
+        "subjects": [
+          {
+            "subject": "Bangla",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "English",
+            "marks": "",
+            "grade": "A-"
+          },
+          {
+            "subject": "Mathematics",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Social Science",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Science",
+            "marks": "",
+            "grade": "A+"
+          },
+          {
+            "subject": "Religion",
+            "marks": "",
+            "grade": "A+"
+          }
+        ]
+      }
+    ],
+    "privacy_note": "The grade sheets here are portfolio copies. Roll and registration numbers, date of birth, family names and signatures are hidden for privacy. Originals are available to employers and universities on request."
   },
   "projects": {
     "eyebrow": "Projects",

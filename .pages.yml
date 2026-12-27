@@ -132,6 +132,64 @@ content:
               - { name: note_label, label: Highlight box label (e.g. Thesis), type: string }
               - { name: note, label: Highlight box text, type: text }
 
+      - name: academics
+        label: Academic results
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: degree, label: Degree, type: string }
+          - { name: university, label: University, type: string }
+          - { name: session, label: Session, type: string }
+          - { name: cgpa, label: Current CGPA (also update Profile and About), type: string }
+          - { name: cgpa_scale, label: CGPA scale, type: string }
+          - { name: status, label: Progress note, type: text }
+          - name: semesters
+            label: Semesters
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Semester, type: string }
+              - { name: short, label: Short label under the bar, type: string }
+              - { name: credits, label: Credits, type: string }
+              - { name: gpa, label: GPA, type: string }
+              - { name: cgpa, label: CGPA after this semester, type: string }
+              - { name: note, label: Note, type: text }
+              - { name: document, label: "Grade sheet file path (safe copy only, no private details)", type: string }
+              - name: courses
+                label: Courses
+                type: object
+                list: true
+                fields:
+                  - { name: code, label: Course no., type: string }
+                  - { name: title, label: Title, type: string }
+                  - { name: credit, label: Credit, type: string }
+                  - { name: grade, label: Grade, type: string }
+          - { name: school_heading, label: School heading, type: string }
+          - name: school
+            label: School & college results
+            type: object
+            list: true
+            fields:
+              - { name: exam, label: Exam (short), type: string }
+              - { name: full, label: Exam (full name), type: string }
+              - { name: year, label: Year, type: string }
+              - { name: gpa, label: GPA, type: string }
+              - { name: group, label: Group, type: string }
+              - { name: institution, label: Institution, type: string }
+              - { name: board, label: Board, type: string }
+              - { name: award, label: Award (optional), type: string }
+              - { name: document, label: "Grade sheet file path (safe copy only, no private details)", type: string }
+              - name: subjects
+                label: Subjects
+                type: object
+                list: true
+                fields:
+                  - { name: subject, label: Subject, type: string }
+                  - { name: marks, label: Marks (optional), type: string }
+                  - { name: grade, label: Grade, type: string }
+          - { name: privacy_note, label: Privacy note, type: text }
+
       - name: projects
         label: Projects
         type: object
